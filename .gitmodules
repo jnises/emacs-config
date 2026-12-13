@@ -1,3 +1,0 @@
-[submodule "external/paredit"]
-	path = el/external/paredit
-	url = https://mumble.net/~campbell/git/paredit.git

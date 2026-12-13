@@ -1,5 +1,11 @@
-downloaded/
 *~
 .DS_Store
 *.elc
 /init.el
+/elpa-signed/
+/auto-save-list/
+/eln-cache/
+/history
+/ido.last
+/places
+/transient/

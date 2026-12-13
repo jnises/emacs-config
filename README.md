@@ -1,27 +1,42 @@
-My emacs config files.
-Not likely to be useful for anyone else.
+# Emacs configuration
 
-## windows
-* install git
-* create an environment variable called `HOME` pointing to `%userprofile%`
-* `choco install ripgrep fd`
-* run latest installer from https://ftp.gnu.org/gnu/emacs/windows/
+Requires GNU Emacs 30.1 or later. Startup works offline using built-in
+`use-package`, Project, EditorConfig, Eglot and completion at point.
 
-### msys2
-the msys2 version of emacs 28.1 seems to be broken. native compilation just produces errors. so probably good to not install emacs from here.
-if you really want to you can run `pacman -S mingw-w64-x86_64-emacs`  
-good to install msys2 for the unix utils though
+## Setup
 
-## mac
-* `brew install --cask emacs`
-* `brew install ripgrep fd`
+For a fresh profile, clone into the Emacs configuration directory and copy
+the example to the ignored local init file.
 
-## setup
-* `git submodule update --init`
-* create a file called `~/.emacs.d/init.el` and put this in it:
+```sh
+git clone https://github.com/jnises/emacs-config.git ~/.emacs.d
+cd ~/.emacs.d
+cp -n init.example.el init.el
 ```
-;; (setq download-packages t) ; or not if you don't want to download external things
-;; ;(setq deepness-company "propellerheads") ;; for company specific settings
-(setq home-el-path "~/.emacs.d/el")
-(load (concat home-el-path "/config.el"))
+
+For an existing checkout, compare `init.el` with `init.example.el` first.
+Remove the old straight.el bootstrap and download settings from local
+overrides. Keep any local customizations you still use.
+
+## Optional packages
+
+Install GnuPG, run **M-x profile-install-packages**, then restart Emacs.
+For a noninteractive install from the profile directory, run
+
+```sh
+emacs -Q --batch -l init.el -f profile-install-packages
 ```
+
+The command installs missing Paredit, rainbow-delimiters, undo-tree, Magit,
+rust-mode, yaml-mode and go-mode packages and their dependencies. It requires
+signed indexes and packages from GNU and NonGNU ELPA. It uses a separate
+`elpa-signed/` directory and keyring. It does not upgrade existing packages
+or pin versions. Review upgrades manually with `M-x list-packages`.
+
+`C-c f` finds a project file, `C-c p` opens project commands and
+`C-c TAB` completes at point. Install uv for the Python shell, clangd for
+C/C++ and rust-analyzer for Rust. External themes and integrations that
+required other archives, including Rustic, Bazel and Terraform mode, are
+omitted.
+
+Run the offline checks with `emacs -Q --batch -l tests.el`.

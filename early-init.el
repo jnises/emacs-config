@@ -1,10 +1,10 @@
-;;; -*- lexical-binding: t -*-
+;;; early-init.el --- Startup policy -*- lexical-binding: t -*-
 
-;; we use straight
+;; Activate packages only after setting the archive and signature policies.
 (setq package-enable-at-startup nil)
+(when (version< emacs-version "30.1")
+  (error "This configuration requires Emacs 30.1 or later (found %s)" emacs-version))
 
 (set-language-environment "UTF-8")
-;; set-language-enviornment sets default-input-method, which is unwanted
 (setq default-input-method nil)
-
-(setq deepness-early-inited t)
+(provide 'deepness-early-init)
