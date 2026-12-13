@@ -3,6 +3,10 @@
 Requires GNU Emacs 30.1 or later. Startup works offline using built-in
 `use-package`, Project, EditorConfig, Eglot and completion at point.
 
+The default theme is the built-in Modus Vivendi Tinted. Run
+`M-x modus-themes-toggle` to switch between the dark and light tinted
+themes for this session.
+
 ## Setup
 
 For a fresh profile, clone into the Emacs configuration directory and copy

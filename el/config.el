@@ -30,6 +30,8 @@
 (when (memq system-type '(cygwin windows-nt ms-dos)) (menu-bar-mode -1))
 (when (eq system-type 'darwin) (setq dired-use-ls-dired nil))
 (when (display-graphic-p) (global-unset-key (kbd "C-z")))
+(setq modus-themes-to-toggle '(modus-operandi-tinted modus-vivendi-tinted))
+(load-theme 'modus-vivendi-tinted t)
 (show-paren-mode 1)
 (global-hl-line-mode 1)
 (line-number-mode 1)
@@ -132,14 +134,19 @@
   :hook ((emacs-lisp-mode scheme-mode) . rainbow-delimiters-mode)
   :config
   (require 'color)
-  (cl-loop for depth from 1
-           for hue in '(3 7 1 4 6 0 5 8 2)
-           for angle = (* hue (/ (* 2 float-pi) 9))
-           for rgb = (color-lab-to-srgb 60 (* 60 (cos angle)) (* 60 (sin angle)))
-           do (set-face-foreground
-               (intern (format "rainbow-delimiters-depth-%d-face" depth))
-               (apply #'color-rgb-to-hex
-                      (append (mapcar (lambda (x) (max 0 (min 1 x))) rgb) '(2))))))
+  (defun profile-delimiter-colors (theme)
+    "Restore custom delimiter colors after enabling THEME."
+    (cl-loop with lightness = (if (eq theme 'modus-operandi-tinted) 40 60)
+             for depth from 1
+             for hue in '(3 7 1 4 6 0 5 8 2)
+             for angle = (* hue (/ (* 2 float-pi) 9))
+             for rgb = (color-lab-to-srgb lightness (* 60 (cos angle)) (* 60 (sin angle)))
+             do (set-face-foreground
+                 (intern (format "rainbow-delimiters-depth-%d-face" depth))
+                 (apply #'color-rgb-to-hex
+                        (append (mapcar (lambda (x) (max 0 (min 1 x))) rgb) '(2))))))
+  (add-hook 'enable-theme-functions #'profile-delimiter-colors)
+  (profile-delimiter-colors (car custom-enabled-themes)))
 
 (use-package undo-tree
   :if (package-installed-p 'undo-tree)
