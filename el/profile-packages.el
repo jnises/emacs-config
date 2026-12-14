@@ -21,12 +21,21 @@
   '(paredit rainbow-delimiters undo-tree magit rust-mode yaml-mode go-mode))
 (setq package-selected-packages (copy-sequence profile-packages))
 
+(defun profile-missing-packages ()
+  "Return the optional packages still missing from this profile."
+  (seq-remove #'package-installed-p profile-packages))
+
+(when (and (not noninteractive) (profile-missing-packages))
+  ;; Wait for idle so later startup messages don't overwrite the reminder.
+  (run-with-idle-timer 0 nil #'message
+                       "Run M-x profile-install-packages for optional packages, then restart Emacs."))
+
 (defun profile-install-packages ()
   "Install missing profile packages from signed archives.  Restart to activate."
   (interactive)
   (unless (and (eq package-check-signature t) (null package-unsigned-archives))
     (user-error "Restore mandatory package signature checking before installing"))
-  (let ((missing (seq-remove #'package-installed-p profile-packages)))
+  (let ((missing (profile-missing-packages)))
     (if (null missing)
         (message "Profile packages already installed")
       (package-refresh-contents)

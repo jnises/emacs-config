@@ -24,6 +24,7 @@ overrides. Keep any local customizations you still use.
 
 ## Optional packages
 
+Emacs shows a startup reminder while any optional packages are missing.
 Install GnuPG, run **M-x profile-install-packages**, then restart Emacs.
 For a noninteractive install from the profile directory, run
 
